@@ -13,7 +13,6 @@ class TestLoginCourier:
         response = login_courier(login_pass[0], login_pass[1])
         assert response.status_code == 200
         assert "id" in response.json()
-        delete_courier(response.json()["id"])
 
     @allure.title("Ошибка входа при вводе только логина")
     @patch('requests.post')
@@ -32,8 +31,6 @@ class TestLoginCourier:
         response = login_courier(login_pass[0], "wrong")
         assert response.status_code == 404
         assert "Учетная запись не найдена" in response.text
-        login_resp = login_courier(login_pass[0], login_pass[1])
-        delete_courier(login_resp.json()["id"])
 
     @allure.title("Ошибка при вводе несуществующего пользователя")
     def test_non_exist_fails(self):
@@ -45,5 +42,5 @@ class TestLoginCourier:
     def test_success_returns_id(self):
         login_pass = register_new_courier_and_return_login_password()
         response = login_courier(login_pass[0], login_pass[1])
+        assert response.status_code == 200
         assert "id" in response.json()
-        delete_courier(response.json()["id"])

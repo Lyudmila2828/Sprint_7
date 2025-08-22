@@ -6,9 +6,9 @@ from helpers import register_new_courier_and_return_login_password, login_courie
 @pytest.fixture
 def courier():
     login_pass = register_new_courier_and_return_login_password()
-    login_resp = login_courier(login_pass[0], login_pass[1])
-    courier_id = login_resp.json()["id"]
-    yield {"login": login_pass[0], "password": login_pass[1], "id": courier_id}
+    response = login_courier(login_pass[0], login_pass[1])
+    courier_id = response.json()["id"]
+    yield {"login": login_pass[0], "password": login_pass[1], id: courier_id, response: response}
     delete_courier(courier_id)
 
 @pytest.fixture

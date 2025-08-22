@@ -36,6 +36,7 @@ def register_new_courier_and_return_login_password():
         login_pass.append(login)
         login_pass.append(password)
         login_pass.append(first_name)
+        login_pass.append(response)
 
     # возвращаем список
     return login_pass
@@ -51,9 +52,8 @@ def create_order(color):
     "rentTime": 5,
     "deliveryDate": "2020-06-06",
     "comment": "Saske, come back to Konoha",
-    "color": [
-        color
-    ]
+    "color": color
+    
 }
     return requests.post(data.ORDER_CREATE, json=payload)
 
